@@ -1,31 +1,32 @@
 package ru.samsung.gamestudio;
 
 import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Game;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 
-public class MyGdxGame extends ApplicationAdapter {
+import ru.samsung.gamestudio.screens.GameScreen;
+
+public class MyGdxGame extends Game {
 	SpriteBatch batch;
-	Texture img;
+
+	public OrthographicCamera camera;
+	public GameScreen gameScreen;
 	
 	@Override
 	public void create () {
 		batch = new SpriteBatch();
-		img = new Texture("badlogic.jpg");
-	}
+		camera = new OrthographicCamera();
+		camera.setToOrtho(false, GameSettings.SCREEN_WIDTH,GameSettings.SCREEN_HEIGHT);
+		gameScreen = new GameScreen(this);
+		setScreen(gameScreen);
 
-	@Override
-	public void render () {
-		ScreenUtils.clear(1, 0, 0, 1);
-		batch.begin();
-		batch.draw(img, 0, 0);
-		batch.end();
 	}
-	
 	@Override
 	public void dispose () {
 		batch.dispose();
-		img.dispose();
+
 	}
 }
