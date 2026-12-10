@@ -1,6 +1,7 @@
 package ru.samsung.gamestudio.screens;
 
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.physics.box2d.Box2D;
 
 import ru.samsung.gamestudio.MyGdxGame;
 
