@@ -9,15 +9,33 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.Box2D;
 import com.badlogic.gdx.utils.ScreenUtils;
 
+import java.util.ArrayList;
+
 import ru.samsung.gamestudio.GameResources;
+import ru.samsung.gamestudio.GameSession;
 import ru.samsung.gamestudio.GameSettings;
 import ru.samsung.gamestudio.MyGdxGame;
 import ru.samsung.gamestudio.objects.ShipObject;
+import ru.samsung.gamestudio.objects.TrashObject;
 
 public class GameScreen extends ScreenAdapter {
     MyGdxGame myGdxGame;
     ShipObject shipObject;
+    GameSession gameSession;
+
+
+    ArrayList<TrashObject> trashArray;
+    private void updateTrash() {
+        for (int i = 0; i < trashArray.size(); i++) {
+            if (!trashArray.get(i).isInFrame()) {
+                myGdxGame.world.destroyBody(trashArray.get(i).body);
+                trashArray.remove(i--);
+            }
+        }
+    }
     public GameScreen(MyGdxGame myGdxGame) {
+        this.gameSession = new GameSession();
+        trashArray = new ArrayList<>();
 
         this.myGdxGame = myGdxGame;
 
@@ -34,6 +52,14 @@ public class GameScreen extends ScreenAdapter {
         myGdxGame.stepWorld();
         handleInput();
         draw();
+        if (gameSession.shouldSpawnTrash()) {
+            TrashObject trashObject = new TrashObject(
+                    GameSettings.TRASH_WIDTH, GameSettings.TRASH_HEIGHT,
+                    GameResources.TRASH_IMG_PATH,
+                    myGdxGame.world
+            );
+            trashArray.add(trashObject);
+        }
     }
 
     private void handleInput() {
@@ -48,12 +74,17 @@ public class GameScreen extends ScreenAdapter {
         ScreenUtils.clear(Color.CLEAR);
 
         myGdxGame.batch.begin();
+        for (TrashObject trash : trashArray) trash.draw(myGdxGame.batch);
         shipObject.draw(myGdxGame.batch);
         myGdxGame.batch.end();
+
+
     }
 
 
-
-
-
+    @Override
+    public void show() {
+        super.show();
+        gameSession.startGame();
+    }
 }

@@ -1,5 +1,7 @@
 package ru.samsung.gamestudio.objects;
 
+import static ru.samsung.gamestudio.GameSettings.SCALE;
+
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.physics.box2d.Body;
@@ -9,12 +11,10 @@ import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.World;
 
 public class GameObject {
-
-    private static final float SCALE = 0.05f;
     public int width;
     public int height;
     protected Texture texture;
-    Body body;
+    public Body body;
 
 
     public int getX() {

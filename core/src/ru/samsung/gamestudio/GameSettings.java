@@ -6,7 +6,7 @@ public class GameSettings {
     public static final int SHIP_WIDTH = 150;
     public static final int SHIP_HEIGHT = 150;
     public static final float SHIP_FORCE_RATIO = 10;
-    private static final float SCALE = 0.05f;
+    public static final float SCALE = 0.05f;
     public static final float STEP_TIME = 1f / 60;
 
     public static final int VELOCITY_ITERATIONS = 6;
@@ -14,5 +14,9 @@ public class GameSettings {
 
     public static final int SCREEN_WIDTH = 720;
     public static final int SCREEN_HEIGHT = 1020;
-    public static final int handleInput = 0;
+
+    public static final float TRASH_VELOCITY = 20;
+    public static final int TRASH_WIDTH = 140;
+    public static final int TRASH_HEIGHT = 100;
+    public static final int STARTING_TRASH_APPEARANCE_COOL_DOWN = 2000;
 }
